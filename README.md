@@ -6,7 +6,7 @@
 
 <div align="center">
 
-# 📦 Cálculo de Paletes
+# 📦 Pallet Calculator
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/PySide6-Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white)
