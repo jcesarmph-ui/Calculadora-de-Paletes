@@ -43,7 +43,7 @@
 
 ```mermaid
 mindmap
-  root((Cálculo de Paletes))
+  root((Pallet Calculator))
     Sheet
       Blanks per stack
       Stack height and total
