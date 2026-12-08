@@ -1,214 +1,220 @@
+<p align="center">
+  <b>🌐 Choose your language · Escolha o idioma</b><br/><br/>
+  <img src="https://img.shields.io/badge/✓_English-current-1F6FEB?style=for-the-badge" alt="English (current)"/>
+  <a href="README.pt-BR.md"><img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/></a>
+</p>
+
 <div align="center">
 
 # 📦 Cálculo de Paletes
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/PySide6-Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-68_testes-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-![Ruff](https://img.shields.io/badge/Ruff-estilo-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)
+![pytest](https://img.shields.io/badge/pytest-68_tests-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Ruff](https://img.shields.io/badge/Ruff-style-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)
 ![PyInstaller](https://img.shields.io/badge/PyInstaller-.exe-FFD43B?style=for-the-badge&logo=windows&logoColor=black)
-![Claude Code](https://img.shields.io/badge/Claude_Code-IA-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Status](https://img.shields.io/badge/status-em_uso_v1.0.1-43A047?style=for-the-badge)
+![Claude Code](https://img.shields.io/badge/Claude_Code-AI-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Status](https://img.shields.io/badge/status-in_use_v1.0.1-43A047?style=for-the-badge)
 
-**Calculadora desktop para a engenharia definir o palete de chapas e trapézios de aço:**
-**blanks por pilha, alturas, fita de arquear, plástico e peso do palete de madeira — em tempo real, sem planilha.**
+**Desktop calculator for engineering to define the pallet of steel sheets and trapezoids:**
+**blanks per stack, heights, strapping, plastic and wooden pallet weight — in real time, no spreadsheet.**
 
-[🎯 Visão Geral](#-visão-geral) •
-[📊 Em números](#-em-números) •
-[📸 Telas](#-telas) •
-[✨ Funcionalidades](#-funcionalidades) •
-[🧮 Como as contas funcionam](#-como-as-contas-funcionam) •
-[🏗️ Arquitetura](#️-arquitetura) •
-[🗂️ Modelo de dados](#️-modelo-de-dados) •
-[🛠️ Como foi desenvolvido](#️-como-foi-desenvolvido)
+[🎯 Overview](#-overview) •
+[📊 By the numbers](#-by-the-numbers) •
+[📸 Screens](#-screens) •
+[✨ Features](#-features) •
+[🧮 How the calculations work](#-how-the-calculations-work) •
+[🏗️ Architecture](#️-architecture) •
+[🗂️ Data model](#️-data-model) •
+[🛠️ How it was built](#️-how-it-was-built)
 
 </div>
 
 ---
 
-## 🎯 Visão Geral
+## 🎯 Overview
 
-| ❌ Problema | 💡 Solução | ✅ Resultado |
+| ❌ Problem | 💡 Solution | ✅ Result |
 |---|---|---|
-| Os cálculos ficavam numa planilha com campos de entrada e de resultado espalhados, fórmulas misturadas e células de teste | Um programa com uma tela por tipo de cálculo, só com os campos que importam | Quem usa digita as medidas e vê os resultados em tempo real, sem risco de apagar uma fórmula |
-| Valores de referência (densidades, altura da madeira, folga da fita) escondidos dentro das fórmulas | Valores fixos sempre visíveis na tela e editáveis num menu próprio | Todo mundo sabe com quais valores a conta foi feita |
-| A planilha dava "163,2 blanks por pilha" e tinha duas versões da mesma conta de fita | Regras levantadas célula por célula com a área usuária; blanks arredondados para cima | Um resultado só, que pode ser montado na prática |
-| Erro de digitação (uma letra no lugar de um zero) passava despercebido | Avisos em vermelho dizendo qual campo está errado | Nenhum resultado aparece com dado errado |
+| The calculations lived in a spreadsheet with input and result fields scattered around, mixed-up formulas and test cells | A program with one screen per type of calculation, showing only the fields that matter | Users type the measurements and see the results in real time, with no risk of erasing a formula |
+| Reference values (densities, wood height, strapping allowance) hidden inside the formulas | Fixed values always visible on screen and editable in a dedicated menu | Everyone knows which values the calculation was made with |
+| The spreadsheet gave "163.2 blanks per stack" and had two versions of the same strapping calculation | Rules gathered cell by cell with the user area; blanks rounded up | A single result that can actually be assembled in practice |
+| A typing mistake (a letter instead of a zero) went unnoticed | Red warnings saying which field is wrong | No result is shown with wrong data |
 
 ```mermaid
 mindmap
   root((Cálculo de Paletes))
-    Chapa
-      Blanks por pilha
-      Altura da pilha e total
-      Fita transversal e longitudinal
-      Plástico
-    Trapézio
-      Mesmas saídas da chapa
-      Área do trapézio
-    Peso do palete
-      Até 4 medidas de madeira
-      Peso em kg
+    Sheet
+      Blanks per stack
+      Stack height and total
+      Transverse and longitudinal strapping
+      Plastic
+    Trapezoid
+      Same outputs as the sheet
+      Trapezoid area
+    Pallet weight
+      Up to 4 wood measurements
+      Weight in kg
     Menu ☰ EDITAR
-      Densidades
-      Medidas da madeira e cava
-      Folga da fita
-      Vale para todos
-    Segurança
-      Avisos em vermelho
-      Tela estável
-      Valores inválidos recusados
+      Densities
+      Wood measurements and notch
+      Strapping allowance
+      Applies to everyone
+    Safety
+      Red warnings
+      Stable screen
+      Invalid values rejected
 ```
 
-### 🎯 Objetivos
-- Substituir a planilha por uma tela simples, sem fórmula para apagar sem querer.
-- Mostrar **só** o que a engenharia usa: as entradas e os resultados que importam.
-- Deixar os valores de referência à vista e fáceis de mudar, valendo para todos.
-- Nunca mostrar um resultado com dado errado.
+### 🎯 Goals
+- Replace the spreadsheet with a simple screen, with no formula to erase by accident.
+- Show **only** what engineering uses: the inputs and the results that matter.
+- Keep the reference values in view and easy to change, applying to everyone.
+- Never show a result with wrong data.
 
 ---
 
-## 📊 Em números
+## 📊 By the numbers
 
 | | |
 |---|---|
-| 🧪 **Testes automáticos** | 68 no GitHub (fórmulas, janela, EDITAR, configuração e lançador) + 3 locais conferindo com a planilha original |
-| 📝 **Linhas de código** | ~1.500 no programa e ~600 nos testes |
-| 🔀 **Pull Requests** | 6, um por fase + uma correção |
-| 🗺️ **Fases** | 6 (0 a 5) |
-| 🏷️ **Versões** | 0.1.0 → 0.2.0 → 0.3.0 → 1.0.0 (em uso) → 1.0.1 |
-| 📐 **Decisões registradas (ADRs)** | 4 |
-| ⚡ **Recálculo a cada tecla** | menos de 1 ms (0,77 ms medido) |
-| 🪟 **Janela montada** | ~70 ms |
+| 🧪 **Automated tests** | 68 on GitHub (formulas, window, EDITAR, configuration and launcher) + 3 local ones checking against the original spreadsheet |
+| 📝 **Lines of code** | ~1,500 in the program and ~600 in the tests |
+| 🔀 **Pull Requests** | 6, one per phase + one fix |
+| 🗺️ **Phases** | 6 (0 to 5) |
+| 🏷️ **Versions** | 0.1.0 → 0.2.0 → 0.3.0 → 1.0.0 (in use) → 1.0.1 |
+| 📐 **Recorded decisions (ADRs)** | 4 |
+| ⚡ **Recalculation on every keystroke** | under 1 ms (0.77 ms measured) |
+| 🪟 **Window built** | ~70 ms |
 
 ---
 
-## 📸 Telas
+## 📸 Screens
 
-> Todas as fotos usam **números fictícios**, e o programa aparece sem o logo da empresa.
+> All photos use **fictitious numbers**, and the program appears without the company logo.
 
 <div align="center">
 
-![Aba CHAPA com os resultados calculados](docs/telas/01_chapa.png)
+![CHAPA tab with the calculated results](docs/telas/01_chapa.png)
 
-*Aba **CHAPA**: medidas digitadas, resultados com borda verde e os valores fixos usados nas contas.*
+*Tab **CHAPA** (sheet): measurements typed in, results with a green border and the fixed values used in the calculations.*
 
 </div>
 
 | | |
 |:---:|:---:|
-| ![Aba TRAPÉZIO com aviso](docs/telas/02_trapezio_aviso.png) | ![Aba PESO DO PALETE](docs/telas/03_peso_palete.png) |
-| *Letra "O" no lugar do zero: aviso em vermelho dizendo o campo* | *Peso do palete: só as linhas preenchidas entram na conta* |
-| ![EDITAR com valor inválido](docs/telas/05_editar.png) | ![Número enorme](docs/telas/06_numero_enorme.png) |
-| *EDITAR: valor inválido é recusado e nada é salvo* | *Número enorme: o layout permanece estável, aparece "grande demais"* |
+| ![TRAPÉZIO tab with a warning](docs/telas/02_trapezio_aviso.png) | ![PESO DO PALETE tab](docs/telas/03_peso_palete.png) |
+| *Letter "O" instead of zero: red warning naming the field* | *Pallet weight: only the filled-in rows enter the calculation* |
+| ![EDITAR with an invalid value](docs/telas/05_editar.png) | ![Huge number](docs/telas/06_numero_enorme.png) |
+| *EDITAR: an invalid value is rejected and nothing is saved* | *Huge number: the layout stays stable, "grande demais" (too large) appears* |
 
 ---
 
-## ✨ Funcionalidades
+## ✨ Features
 
-- 🟦 **Chapa** — a partir da espessura, largura, comprimento, quantidade a produzir, número de pilhas e
-  medidas do palete, calcula blanks por pilha (arredondado para cima), alturas, fitas e plástico.
-- 🔷 **Trapézio** — o mesmo cálculo para blanks trapezoidais (base menor, base maior e altura).
-- 🪵 **Peso do palete** — até 4 medidas de madeira com suas quantidades e o peso total do palete.
-- ⚙️ **Valores fixos editáveis** — densidade do aço e da madeira, altura e seção da madeira, cava e
-  folga da fita, sempre visíveis e alteráveis pelo menu ☰ → EDITAR (Salvar / Cancelar), valendo
-  para todos que usam o programa.
-- ⌨️ **Contas em tempo real** — sem botão de calcular: os resultados se refazem a cada tecla; Enter pula
-  para o próximo campo.
-- 🚨 **Avisos claros** — erro de digitação, valor zerado ou base menor maior que a base maior aparecem
-  em vermelho, dizendo o campo; os resultados ficam em "—" até tudo estar certo.
-- 🧱 **Tela estável** — campos com no máximo 12 caracteres e resultados com largura fixa; um
-  número enorme vira "grande demais" em amarelo, com o valor inteiro na dica do mouse.
+- 🟦 **Sheet (Chapa)** — from the thickness, width, length, quantity to produce, number of stacks and
+  pallet measurements, calculates blanks per stack (rounded up), heights, strapping and plastic.
+- 🔷 **Trapezoid (Trapézio)** — the same calculation for trapezoidal blanks (shorter base, longer base and height).
+- 🪵 **Pallet weight (Peso do palete)** — up to 4 wood measurements with their quantities and the total pallet weight.
+- ⚙️ **Editable fixed values** — steel and wood density, wood height and section, notch and
+  strapping allowance, always visible and changeable through the menu ☰ → EDITAR (Save / Cancel), applying
+  to everyone who uses the program.
+- ⌨️ **Real-time calculations** — no calculate button: results are redone on every keystroke; Enter jumps
+  to the next field.
+- 🚨 **Clear warnings** — typing errors, zeroed values or a shorter base larger than the longer base appear
+  in red, naming the field; the results stay at "—" until everything is right.
+- 🧱 **Stable screen** — fields with at most 12 characters and results with fixed width; a huge
+  number becomes "grande demais" (too large) in yellow, with the full value in the mouse tooltip.
 
 <details>
-<summary><b>🎨 Cores com significado</b></summary>
+<summary><b>🎨 Colors with meaning</b></summary>
 
-| Cor | Significa |
+| Color | Means |
 |---|---|
-| 🟢 Verde | Resultado calculado (borda da caixa) |
-| 🔴 Vermelho | Erro: o aviso diz qual campo corrigir |
-| 🟡 Amarelo | Aviso: número grande demais para a caixa |
-| ⚪ Cinza itálico | Dica (ex.: "Preencha todos os campos para ver o resultado") |
+| 🟢 Green | Calculated result (box border) |
+| 🔴 Red | Error: the warning says which field to fix |
+| 🟡 Yellow | Warning: number too large for the box |
+| ⚪ Gray italic | Hint (e.g. "Fill in all fields to see the result") |
 
-Tema **claro** neste programa (os outros programas da série usam o tema escuro); o significado das
-cores é o mesmo em todos.
+**Light** theme in this program (the other programs in the series use the dark theme); the meaning of the
+colors is the same in all of them.
 </details>
 
 ---
 
-## 🧮 Como as contas funcionam
+## 🧮 How the calculations work
 
 ```mermaid
 flowchart TD
-    A[Espessura × área do blank × densidade do aço] --> P[Peso do blank]
-    P --> B["Blanks por pilha = kg ÷ peso ÷ pilhas<br/>(arredondado para cima)"]
-    B --> H[Altura da pilha = blanks × espessura]
-    M["Altura do palete = altura da madeira × madeiras empilhadas"] --> T
-    H --> T[Altura total = pilha + palete]
-    T --> FT["Fita transversal = (altura total + largura do palete) × 2 + folga"]
-    H --> FL["Fita longitudinal = (altura da pilha + comprimento do palete) × 2 + folga"]
-    H --> PL["Plástico: largura = largura do palete + altura da pilha<br/>comprimento = comprimento do palete × 2 + altura da pilha × 2"]
+    A[Thickness × blank area × steel density] --> P[Blank weight]
+    P --> B["Blanks per stack = kg ÷ weight ÷ stacks<br/>(rounded up)"]
+    B --> H[Stack height = blanks × thickness]
+    M["Pallet height = wood height × stacked woods"] --> T
+    H --> T[Total height = stack + pallet]
+    T --> FT["Transverse strapping = (total height + pallet width) × 2 + allowance"]
+    H --> FL["Longitudinal strapping = (stack height + pallet length) × 2 + allowance"]
+    H --> PL["Plastic: width = pallet width + stack height<br/>length = pallet length × 2 + stack height × 2"]
 ```
 
-- **Área do blank:** chapa = largura × comprimento; trapézio = (base menor + base maior) ÷ 2 × altura.
-- **Peso do palete:** soma de (seção da madeira − cava) × medida × quantidade × densidade da madeira.
-- As fórmulas seguem as células que a engenharia já usava na planilha; a única mudança de propósito é
-  o **arredondamento dos blanks para cima** (não existe meio blank), e a altura da pilha usa esse
-  número arredondado.
+- **Blank area:** sheet = width × length; trapezoid = (shorter base + longer base) ÷ 2 × height.
+- **Pallet weight:** sum of (wood section − notch) × measurement × quantity × wood density.
+- The formulas follow the cells that engineering already used in the spreadsheet; the only deliberate change is
+  **rounding blanks up** (there is no such thing as half a blank), and the stack height uses that
+  rounded number.
 
 ---
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    I[🖥️ Interface<br/>PySide6] --> R[🧮 Regras<br/>fórmulas puras]
-    I --> C[⚙️ Configuração<br/>valores fixos]
+    I[🖥️ Interface<br/>PySide6] --> R[🧮 Rules<br/>pure formulas]
+    I --> C[⚙️ Configuration<br/>fixed values]
     R --> C
 ```
 
-As fórmulas não conhecem a tela: são funções puras, testadas sozinhas com pytest. A janela só lê os
-campos, chama as regras e mostra os resultados. A configuração é a única parte que grava arquivo.
+The formulas know nothing about the screen: they are pure functions, tested on their own with pytest. The window only reads the
+fields, calls the rules and shows the results. The configuration is the only part that writes a file.
 
-### 🌐 Distribuição na rede
+### 🌐 Network distribution
 
 ```mermaid
 flowchart LR
-    subgraph Rede["📁 Pasta comum da rede"]
-        L["Cálculo de Paletes.exe<br/>(lançador)"]
-        PG["programa/ (oculta)"]
-        D["dados/ (oculta)<br/>valores fixos"]
+    subgraph Rede["📁 Shared network folder"]
+        L["Cálculo de Paletes.exe<br/>(launcher)"]
+        PG["programa/ (hidden)"]
+        D["dados/ (hidden)<br/>fixed values"]
     end
-    subgraph PC["💻 Cada computador"]
-        CP["Cópia do programa<br/>(uma vez por versão)"]
+    subgraph PC["💻 Each computer"]
+        CP["Copy of the program<br/>(once per version)"]
     end
-    L -- "copia na 1ª vez" --> CP
+    L -- "copies on first run" --> CP
     PG -.-> CP
-    CP -- "lê e grava os valores fixos" --> D
+    CP -- "reads and writes the fixed values" --> D
 ```
 
-Sem servidor: o lançador copia o programa para o PC uma vez por versão e abre a cópia em 1–2 s; os
-valores fixos ficam só na rede, iguais para todos. Atualizar = trocar a pasta `programa`.
+No server: the launcher copies the program to the PC once per version and opens the copy in 1–2 s; the
+fixed values live only on the network, the same for everyone. Updating = replacing the `programa` folder.
 
-| Tecnologia | Aplicação no projeto |
+| Technology | Use in the project |
 |---|---|
-| 🐍 Python 3.12+ | Linguagem do programa e das regras de cálculo |
-| 🖼️ PySide6 (Qt) | Interface desktop em tema claro, sempre maximizada, com as contas refeitas a cada tecla |
-| 🧪 pytest | Testes automáticos das fórmulas e da janela (modo offscreen) |
-| 🧹 Ruff | Verificação de estilo e de erros comuns |
-| 📦 PyInstaller | Empacotamento em `.exe` com lançador para a pasta da rede |
-| 🗃️ JSON | Valores fixos editados, gravados de forma segura na rede |
-| 🤖 Claude Code | Desenvolvimento assistido por IA, passo a passo |
+| 🐍 Python 3.12+ | Language of the program and of the calculation rules |
+| 🖼️ PySide6 (Qt) | Desktop interface in a light theme, always maximized, with calculations redone on every keystroke |
+| 🧪 pytest | Automated tests of the formulas and the window (offscreen mode) |
+| 🧹 Ruff | Style and common-error checking |
+| 📦 PyInstaller | Packaging into an `.exe` with a launcher for the network folder |
+| 🗃️ JSON | Edited fixed values, written safely to the network |
+| 🤖 Claude Code | AI-assisted development, step by step |
 
 ---
 
-## 🗂️ Modelo de dados
+## 🗂️ Data model
 
 ```mermaid
 classDiagram
     class ValoresFixos {
-        densidade_aco = 7,85 g/cm³
-        densidade_madeira = 0,6 g/cm³
+        densidade_aco = 7.85 g/cm³
+        densidade_madeira = 0.6 g/cm³
         altura_madeira = 65 mm
         quantidade_madeiras = 2
         folga_fita = 100 mm
@@ -235,94 +241,94 @@ classDiagram
         carregar_fixos()
         salvar_fixos()
     }
-    Configuracao --> ValoresFixos : grava em configuracao.json
-    ValoresFixos --> ResultadoPalete : usado nas contas
-    ValoresFixos --> PecaMadeira : peso do palete
+    Configuracao --> ValoresFixos : writes to configuracao.json
+    ValoresFixos --> ResultadoPalete : used in the calculations
+    ValoresFixos --> PecaMadeira : pallet weight
 ```
 
-Não há banco de dados: o programa funciona apenas como calculadora. Os únicos dados gravados são os valores fixos, num
-arquivo `configuracao.json` na pasta de dados da rede.
+There is no database: the program works only as a calculator. The only data written are the fixed values, in a
+`configuracao.json` file in the network data folder.
 
 ---
 
-## 🛠️ Como foi desenvolvido
+## 🛠️ How it was built
 
-- Uma fase por vez, cada uma numa branch com Pull Request e commits pequenos em português.
-- Regras de negócio levantadas com a área usuária a partir da planilha original, conferindo célula por célula.
-- Testes automáticos das fórmulas antes de qualquer tela; os pesos conferidos com os números da
-  planilha (testes só locais) e os testes publicados usam números fictícios.
-- Cada mudança de visual mostrada primeiro numa foto de prévia, sem alterar o programa.
-- Decisões de arquitetura registradas em ADRs (`docs/decisoes/`).
+- One phase at a time, each on a branch with a Pull Request and small commits in Portuguese.
+- Business rules gathered with the user area from the original spreadsheet, checked cell by cell.
+- Automated tests of the formulas before any screen; the weights checked against the numbers in the
+  spreadsheet (local-only tests), while the published tests use fictitious numbers.
+- Every visual change shown first in a preview photo, without altering the program.
+- Architecture decisions recorded in ADRs (`docs/decisoes/`).
 
-### 🗺️ Roteiro
+### 🗺️ Roadmap
 
-- [x] **Fase 0** — Levantamento das regras e estrutura do projeto
-- [x] **Fase 1** — Regras de cálculo (chapa, trapézio, peso do palete) com testes
-- [x] **Fase 2** — Janela com as três abas: contas em tempo real, avisos em vermelho e tela estável com números enormes
-- [x] **Fase 3** — Menu ☰ → EDITAR: valores fixos editáveis, gravados para todos e com as contas refeitas em tempo real
-- [x] **Fase 4** — Programa empacotado com lançador (cópia local rápida) e em uso na rede (versão 1.0.0)
-- [x] **Fase 5** — Portfólio: fotos das telas (dados fictícios) e README completo
+- [x] **Phase 0** — Gathering the rules and project structure
+- [x] **Phase 1** — Calculation rules (sheet, trapezoid, pallet weight) with tests
+- [x] **Phase 2** — Window with the three tabs: real-time calculations, red warnings and a stable screen with huge numbers
+- [x] **Phase 3** — Menu ☰ → EDITAR: editable fixed values, saved for everyone and with calculations redone in real time
+- [x] **Phase 4** — Program packaged with a launcher (fast local copy) and in use on the network (version 1.0.0)
+- [x] **Phase 5** — Portfolio: screen photos (fictitious data) and complete README
 
 <details>
-<summary><b>📜 História das fases</b></summary>
+<summary><b>📜 Phase history</b></summary>
 
-| Fase | Versão | O que entrou |
+| Phase | Version | What was included |
 |---|---|---|
-| 0 | — | Leitura da planilha, regras combinadas com a área usuária, estrutura do projeto e dados da empresa fora do Git |
-| 1 | 0.1.0 | Fórmulas de chapa, trapézio e peso do palete, com valores fixos num lugar só e erros em português |
-| 2 | 0.2.0 | Janela com três abas, tema claro, fonte grande, avisos e proteção contra números enormes |
-| 3 | 0.3.0 | Menu ☰ e EDITAR com Salvar/Cancelar, gravando os valores fixos na rede (a senha foi testada e retirada) |
-| 4 | 1.0.0 | Lançador e `.exe`; primeira versão em uso na empresa |
-| 5 | 1.0.1 | Fotos e README de portfólio; correção do "grande demais" quando a conta era refeita com a aba escondida |
+| 0 | — | Reading the spreadsheet, rules agreed with the user area, project structure and company data kept out of Git |
+| 1 | 0.1.0 | Formulas for sheet, trapezoid and pallet weight, with fixed values in one place and errors in Portuguese |
+| 2 | 0.2.0 | Window with three tabs, light theme, large font, warnings and protection against huge numbers |
+| 3 | 0.3.0 | Menu ☰ and EDITAR with Save/Cancel, writing the fixed values to the network (the password was tested and removed) |
+| 4 | 1.0.0 | Launcher and `.exe`; first version in use at the company |
+| 5 | 1.0.1 | Photos and portfolio README; fix for "grande demais" (too large) when the calculation was redone with the tab hidden |
 
 </details>
 
 <details>
-<summary><b>📄 Antes: a planilha</b></summary>
+<summary><b>📄 Before: the spreadsheet</b></summary>
 
-Antes do programa, as contas ficavam numa planilha do Excel com várias abas:
+Before the program, the calculations lived in an Excel spreadsheet with several tabs:
 
-- **Chapa e trapézio** — campos de entrada e de resultado espalhados pela mesma aba, com mais de uma
-  versão da mesma conta (ex.: duas fórmulas de fita) e células de teste.
-- **Custo do palete de madeira** — peças, peso, metro linear e custo, repetido em vários blocos.
-- **Outras contas avulsas** — bobina, produtividade da linha e uma análise pontual.
+- **Sheet and trapezoid** — input and result fields scattered across the same tab, with more than one
+  version of the same calculation (e.g. two strapping formulas) and test cells.
+- **Wooden pallet cost** — pieces, weight, linear meter and cost, repeated in several blocks.
+- **Other standalone calculations** — coil, line productivity and a one-off analysis.
 
-O programa ficou só com o que a engenharia usa para definir o palete (chapa, trapézio e peso do
-palete); o resto continua fora, até ser pedido. A planilha não faz parte deste repositório.
+The program kept only what engineering uses to define the pallet (sheet, trapezoid and pallet
+weight); the rest stays out until requested. The spreadsheet is not part of this repository.
 </details>
 
-### 📁 Estrutura do repositório
+### 📁 Repository structure
 
 ```
 CalculoPaletes/
 ├── src/calculo_paletes/
-│   ├── regras/            # fórmulas puras e valores fixos (sem Qt)
-│   ├── armazenamento/     # configuracao.json dos valores fixos
-│   ├── interface/         # janela, abas, menu ☰, EDITAR e estilo
-│   ├── lancador.py        # .exe da rede: copia o programa para o PC
+│   ├── regras/            # pure formulas and fixed values (no Qt)
+│   ├── armazenamento/     # configuracao.json with the fixed values
+│   ├── interface/         # window, tabs, menu ☰, EDITAR and style
+│   ├── lancador.py        # network .exe: copies the program to the PC
 │   └── __main__.py
-├── tests/                 # 68 testes (números fictícios)
+├── tests/                 # 68 tests (fictitious numbers)
 ├── docs/
 │   ├── decisoes/          # ADRs 0001–0004
-│   └── telas/             # fotos do README
-├── CLAUDE.md              # regras do projeto
+│   └── telas/             # README photos
+├── CLAUDE.md              # project rules
 └── pyproject.toml
 ```
 
-Fora do Git (ficam só no PC): a planilha original, os testes com números reais, o logo e os scripts
-de gerar o `.exe`.
+Kept out of Git (they stay only on the PC): the original spreadsheet, the tests with real numbers, the logo and the scripts
+that generate the `.exe`.
 
 ---
 
-## 🧠 Competências
+## 🧠 Skills
 
-`Python` · `PySide6` · `Testes automatizados` · `Arquitetura em camadas` · `Levantamento de requisitos` ·
-`Git/GitHub com PRs` · `Empacotamento e distribuição` · `Desenvolvimento assistido por IA`
+`Python` · `PySide6` · `Automated testing` · `Layered architecture` · `Requirements gathering` ·
+`Git/GitHub with PRs` · `Packaging and distribution` · `AI-assisted development`
 
 ---
 
 <div align="center">
 
-**Da planilha desorganizada para uma calculadora clara, testada e fácil de manter.**
+**From a messy spreadsheet to a clear, tested and easy-to-maintain calculator.**
 
 </div>
