@@ -48,30 +48,9 @@
 | The spreadsheet gave "163.2 blanks per stack" and had two versions of the same strapping calculation | Rules gathered cell by cell with the user area; blanks rounded up | A single result that can actually be assembled in practice |
 | A typing mistake (a letter instead of a zero) went unnoticed | Red warnings saying which field is wrong | No result is shown with wrong data |
 
-```mermaid
-mindmap
-  root((Pallet Calculator))
-    Sheet
-      Blanks per stack
-      Stack height and total
-      Transverse and longitudinal strapping
-      Plastic
-    Trapezoid
-      Same outputs as the sheet
-      Trapezoid area
-    Pallet weight
-      Up to 4 wood measurements
-      Weight in kg
-    Menu ☰ EDITAR
-      Densities
-      Wood measurements and notch
-      Strapping allowance
-      Applies to everyone
-    Safety
-      Red warnings
-      Stable screen
-      Invalid values rejected
-```
+<p align="center">
+  <img src="docs/img/mm_README_1.svg" alt="Diagram 1"/>
+</p>
 
 ### 🎯 Goals
 - Replace the spreadsheet with a simple screen, with no formula to erase by accident.
@@ -190,17 +169,9 @@ colors is the same in all of them.
 
 ## 🧮 How the calculations work
 
-```mermaid
-flowchart TD
-    A[Thickness × blank area × steel density] --> P[Blank weight]
-    P --> B["Blanks per stack = kg ÷ weight ÷ stacks<br/>(rounded up)"]
-    B --> H[Stack height = blanks × thickness]
-    M["Pallet height = wood height × stacked woods"] --> T
-    H --> T[Total height = stack + pallet]
-    T --> FT["Transverse strapping = (total height + pallet width) × 2 + allowance"]
-    H --> FL["Longitudinal strapping = (stack height + pallet length) × 2 + allowance"]
-    H --> PL["Plastic: width = pallet width + stack height<br/>length = pallet length × 2 + stack height × 2"]
-```
+<p align="center">
+  <img src="docs/img/mm_README_2.svg" alt="Diagram 2"/>
+</p>
 
 - **Blank area:** sheet = width × length; trapezoid = (shorter base + longer base) ÷ 2 × height.
 - **Pallet weight:** sum of (wood section − notch) × measurement × quantity × wood density.
@@ -214,32 +185,18 @@ flowchart TD
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    I[🖥️ Interface<br/>PySide6] --> R[🧮 Rules<br/>pure formulas]
-    I --> C[⚙️ Configuration<br/>fixed values]
-    R --> C
-```
+<p align="center">
+  <img src="docs/img/mm_README_3.svg" alt="Diagram 3"/>
+</p>
 
 The formulas know nothing about the screen: they are pure functions, tested on their own with pytest. The window only reads the
 fields, calls the rules and shows the results. The configuration is the only part that writes a file.
 
 ### 🌐 Network distribution
 
-```mermaid
-flowchart LR
-    subgraph Rede["📁 Shared network folder"]
-        L["Cálculo de Paletes.exe<br/>(launcher)"]
-        PG["programa/ (hidden)"]
-        D["dados/ (hidden)<br/>fixed values"]
-    end
-    subgraph PC["💻 Each computer"]
-        CP["Copy of the program<br/>(once per version)"]
-    end
-    L -- "copies on first run" --> CP
-    PG -.-> CP
-    CP -- "reads and writes the fixed values" --> D
-```
+<p align="center">
+  <img src="docs/img/mm_README_4.svg" alt="Diagram 4"/>
+</p>
 
 No server: the launcher copies the program to the PC once per version and opens the copy in 1–2 s; the
 fixed values live only on the network, the same for everyone. Updating = replacing the `programa` folder.
@@ -260,41 +217,9 @@ fixed values live only on the network, the same for everyone. Updating = replaci
 
 ## 🗂️ Data model
 
-```mermaid
-classDiagram
-    class ValoresFixos {
-        densidade_aco = 7.85 g/cm³
-        densidade_madeira = 0.6 g/cm³
-        altura_madeira = 65 mm
-        quantidade_madeiras = 2
-        folga_fita = 100 mm
-        secao_madeira = 65 × 65 mm
-        cava = 10 × 30 mm
-        altura_palete()
-        area_util_madeira()
-    }
-    class ResultadoPalete {
-        peso_blank
-        blanks_por_pilha
-        altura_pilha
-        altura_total
-        fita_transversal
-        fita_longitudinal
-        largura_plastico
-        comprimento_plastico
-    }
-    class PecaMadeira {
-        medida
-        quantidade
-    }
-    class Configuracao {
-        carregar_fixos()
-        salvar_fixos()
-    }
-    Configuracao --> ValoresFixos : writes to configuracao.json
-    ValoresFixos --> ResultadoPalete : used in the calculations
-    ValoresFixos --> PecaMadeira : pallet weight
-```
+<p align="center">
+  <img src="docs/img/mm_README_5.svg" alt="Diagram 5"/>
+</p>
 
 There is no database: the program works only as a calculator. The only data written are the fixed values, in a
 `configuracao.json` file in the network data folder.

@@ -48,30 +48,9 @@
 | A planilha dava "163,2 blanks por pilha" e tinha duas versões da mesma conta de fita | Regras levantadas célula por célula com a área usuária; blanks arredondados para cima | Um resultado só, que pode ser montado na prática |
 | Erro de digitação (uma letra no lugar de um zero) passava despercebido | Avisos em vermelho dizendo qual campo está errado | Nenhum resultado aparece com dado errado |
 
-```mermaid
-mindmap
-  root((Cálculo de Paletes))
-    Chapa
-      Blanks por pilha
-      Altura da pilha e total
-      Fita transversal e longitudinal
-      Plástico
-    Trapézio
-      Mesmas saídas da chapa
-      Área do trapézio
-    Peso do palete
-      Até 4 medidas de madeira
-      Peso em kg
-    Menu ☰ EDITAR
-      Densidades
-      Medidas da madeira e cava
-      Folga da fita
-      Vale para todos
-    Segurança
-      Avisos em vermelho
-      Tela estável
-      Valores inválidos recusados
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_1.svg" alt="Diagrama 1"/>
+</p>
 
 ### 🎯 Objetivos
 - Substituir a planilha por uma tela simples, sem fórmula para apagar sem querer.
@@ -190,17 +169,9 @@ cores é o mesmo em todos.
 
 ## 🧮 Como as contas funcionam
 
-```mermaid
-flowchart TD
-    A[Espessura × área do blank × densidade do aço] --> P[Peso do blank]
-    P --> B["Blanks por pilha = kg ÷ peso ÷ pilhas<br/>(arredondado para cima)"]
-    B --> H[Altura da pilha = blanks × espessura]
-    M["Altura do palete = altura da madeira × madeiras empilhadas"] --> T
-    H --> T[Altura total = pilha + palete]
-    T --> FT["Fita transversal = (altura total + largura do palete) × 2 + folga"]
-    H --> FL["Fita longitudinal = (altura da pilha + comprimento do palete) × 2 + folga"]
-    H --> PL["Plástico: largura = largura do palete + altura da pilha<br/>comprimento = comprimento do palete × 2 + altura da pilha × 2"]
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_2.svg" alt="Diagrama 2"/>
+</p>
 
 - **Área do blank:** chapa = largura × comprimento; trapézio = (base menor + base maior) ÷ 2 × altura.
 - **Peso do palete:** soma de (seção da madeira − cava) × medida × quantidade × densidade da madeira.
@@ -214,32 +185,18 @@ flowchart TD
 
 ## 🏗️ Arquitetura
 
-```mermaid
-flowchart LR
-    I[🖥️ Interface<br/>PySide6] --> R[🧮 Regras<br/>fórmulas puras]
-    I --> C[⚙️ Configuração<br/>valores fixos]
-    R --> C
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_3.svg" alt="Diagrama 3"/>
+</p>
 
 As fórmulas não conhecem a tela: são funções puras, testadas sozinhas com pytest. A janela só lê os
 campos, chama as regras e mostra os resultados. A configuração é a única parte que grava arquivo.
 
 ### 🌐 Distribuição na rede
 
-```mermaid
-flowchart LR
-    subgraph Rede["📁 Pasta comum da rede"]
-        L["Cálculo de Paletes.exe<br/>(lançador)"]
-        PG["programa/ (oculta)"]
-        D["dados/ (oculta)<br/>valores fixos"]
-    end
-    subgraph PC["💻 Cada computador"]
-        CP["Cópia do programa<br/>(uma vez por versão)"]
-    end
-    L -- "copia na 1ª vez" --> CP
-    PG -.-> CP
-    CP -- "lê e grava os valores fixos" --> D
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_4.svg" alt="Diagrama 4"/>
+</p>
 
 Sem servidor: o lançador copia o programa para o PC uma vez por versão e abre a cópia em 1–2 s; os
 valores fixos ficam só na rede, iguais para todos. Atualizar = trocar a pasta `programa`.
@@ -260,41 +217,9 @@ valores fixos ficam só na rede, iguais para todos. Atualizar = trocar a pasta `
 
 ## 🗂️ Modelo de dados
 
-```mermaid
-classDiagram
-    class ValoresFixos {
-        densidade_aco = 7,85 g/cm³
-        densidade_madeira = 0,6 g/cm³
-        altura_madeira = 65 mm
-        quantidade_madeiras = 2
-        folga_fita = 100 mm
-        secao_madeira = 65 × 65 mm
-        cava = 10 × 30 mm
-        altura_palete()
-        area_util_madeira()
-    }
-    class ResultadoPalete {
-        peso_blank
-        blanks_por_pilha
-        altura_pilha
-        altura_total
-        fita_transversal
-        fita_longitudinal
-        largura_plastico
-        comprimento_plastico
-    }
-    class PecaMadeira {
-        medida
-        quantidade
-    }
-    class Configuracao {
-        carregar_fixos()
-        salvar_fixos()
-    }
-    Configuracao --> ValoresFixos : grava em configuracao.json
-    ValoresFixos --> ResultadoPalete : usado nas contas
-    ValoresFixos --> PecaMadeira : peso do palete
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_5.svg" alt="Diagrama 5"/>
+</p>
 
 Não há banco de dados: o programa funciona apenas como calculadora. Os únicos dados gravados são os valores fixos, num
 arquivo `configuracao.json` na pasta de dados da rede.
