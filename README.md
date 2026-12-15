@@ -6,7 +6,12 @@
 
 <div align="center">
 
-# 📦 Cálculo de Paletes
+<img width="100%" src="docs/img/cp_en_hero.svg" alt="Pallet Calculator"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Blanks+per+stack+in+real+time%3BHeights%2C+strapping+and+plastic%3BPallet+weight+in+kg%3BNo+spreadsheet+formulas+to+erase" alt=""/>
+</p>
+
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/PySide6-Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white)
@@ -32,6 +37,8 @@
 
 ---
 
+<img width="100%" src="docs/img/cp_en_sec_1.svg" alt=""/>
+
 ## 🎯 Overview
 
 | ❌ Problem | 💡 Solution | ✅ Result |
@@ -42,6 +49,7 @@
 | A typing mistake (a letter instead of a zero) went unnoticed | Red warnings saying which field is wrong | No result is shown with wrong data |
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 mindmap
   root((Cálculo de Paletes))
     Sheet
@@ -74,7 +82,17 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/cp_en_sec_2.svg" alt=""/>
+
 ## 📊 By the numbers
+
+<table>
+<tr><td width="25%"><img src="docs/img/cp_en_card_1.svg" alt="68 automated tests"/></td><td width="25%"><img src="docs/img/cp_en_card_2.svg" alt="~1,500 lines of code"/></td><td width="25%"><img src="docs/img/cp_en_card_3.svg" alt="6 pull requests"/></td><td width="25%"><img src="docs/img/cp_en_card_4.svg" alt="6 phases"/></td></tr>
+<tr><td width="25%"><img src="docs/img/cp_en_card_5.svg" alt="1.0.1 version in use"/></td><td width="25%"><img src="docs/img/cp_en_card_6.svg" alt="4 recorded decisions"/></td><td width="25%"><img src="docs/img/cp_en_card_7.svg" alt="&lt;1 ms recalculation"/></td><td width="25%"><img src="docs/img/cp_en_card_8.svg" alt="~70 ms window built"/></td></tr>
+</table>
+
+<details>
+<summary><b>📋 See all numbers with explanations</b></summary>
 
 | | |
 |---|---|
@@ -87,28 +105,55 @@ mindmap
 | ⚡ **Recalculation on every keystroke** | under 1 ms (0.77 ms measured) |
 | 🪟 **Window built** | ~70 ms |
 
+</details>
+
 ---
+
+<img width="100%" src="docs/img/cp_en_sec_3.svg" alt=""/>
 
 ## 📸 Screens
 
+> [!NOTE]
 > All photos use **fictitious numbers**, and the program appears without the company logo.
 
-<div align="center">
 
-![CHAPA tab with the calculated results](docs/telas/01_chapa.png)
 
-*Tab **CHAPA** (sheet): measurements typed in, results with a green border and the fixed values used in the calculations.*
+<p align="center">
+  <img width="100%" src="docs/img/cp_en_tela_1.svg" alt="CHAPA tab with the calculated results"/><br/>
+  <img width="100%" src="docs/telas/01_chapa.png" alt="CHAPA tab with the calculated results"/><br/>
+  <sub><i>Tab CHAPA (sheet): measurements typed in, results with a green border and the fixed values used in the calculations.</i></sub>
+</p>
 
-</div>
+<p align="center">
+  <img width="100%" src="docs/img/cp_en_tela_2.svg" alt="TRAPÉZIO tab with a warning"/><br/>
+  <img width="100%" src="docs/telas/02_trapezio_aviso.png" alt="TRAPÉZIO tab with a warning"/><br/>
+  <sub><i>Letter "O" instead of zero: red warning naming the field</i></sub>
+</p>
 
-| | |
-|:---:|:---:|
-| ![TRAPÉZIO tab with a warning](docs/telas/02_trapezio_aviso.png) | ![PESO DO PALETE tab](docs/telas/03_peso_palete.png) |
-| *Letter "O" instead of zero: red warning naming the field* | *Pallet weight: only the filled-in rows enter the calculation* |
-| ![EDITAR with an invalid value](docs/telas/05_editar.png) | ![Huge number](docs/telas/06_numero_enorme.png) |
-| *EDITAR: an invalid value is rejected and nothing is saved* | *Huge number: the layout stays stable, "grande demais" (too large) appears* |
+<p align="center">
+  <img width="100%" src="docs/img/cp_en_tela_3.svg" alt="PESO DO PALETE tab"/><br/>
+  <img width="100%" src="docs/telas/03_peso_palete.png" alt="PESO DO PALETE tab"/><br/>
+  <sub><i>Pallet weight: only the filled-in rows enter the calculation</i></sub>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/cp_en_tela_4.svg" alt="EDITAR with an invalid value"/><br/>
+  <img width="100%" src="docs/telas/05_editar.png" alt="EDITAR with an invalid value"/><br/>
+  <sub><i>EDITAR: an invalid value is rejected and nothing is saved</i></sub>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/cp_en_tela_5.svg" alt="Huge number"/><br/>
+  <img width="100%" src="docs/telas/06_numero_enorme.png" alt="Huge number"/><br/>
+  <sub><i>Huge number: the layout stays stable, "grande demais" (too large) appears</i></sub>
+</p>
+
+
+
 
 ---
+
+<img width="100%" src="docs/img/cp_en_sec_4.svg" alt=""/>
 
 ## ✨ Features
 
@@ -142,9 +187,12 @@ colors is the same in all of them.
 
 ---
 
+<img width="100%" src="docs/img/cp_en_sec_5.svg" alt=""/>
+
 ## 🧮 How the calculations work
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart TD
     A[Thickness × blank area × steel density] --> P[Blank weight]
     P --> B["Blanks per stack = kg ÷ weight ÷ stacks<br/>(rounded up)"]
@@ -154,6 +202,23 @@ flowchart TD
     T --> FT["Transverse strapping = (total height + pallet width) × 2 + allowance"]
     H --> FL["Longitudinal strapping = (stack height + pallet length) × 2 + allowance"]
     H --> PL["Plastic: width = pallet width + stack height<br/>length = pallet length × 2 + stack height × 2"]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class A cor0
+    class P cor1
+    class B cor2
+    class H cor3
+    class M cor4
+    class T cor5
+    class FT cor6
+    class FL cor7
+    class PL cor0
 ```
 
 - **Blank area:** sheet = width × length; trapezoid = (shorter base + longer base) ÷ 2 × height.
@@ -164,13 +229,27 @@ flowchart TD
 
 ---
 
+<img width="100%" src="docs/img/cp_en_sec_6.svg" alt=""/>
+
 ## 🏗️ Architecture
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     I[🖥️ Interface<br/>PySide6] --> R[🧮 Rules<br/>pure formulas]
     I --> C[⚙️ Configuration<br/>fixed values]
     R --> C
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class I cor0
+    class R cor1
+    class C cor2
 ```
 
 The formulas know nothing about the screen: they are pure functions, tested on their own with pytest. The window only reads the
@@ -179,6 +258,7 @@ fields, calls the rules and shows the results. The configuration is the only par
 ### 🌐 Network distribution
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     subgraph Rede["📁 Shared network folder"]
         L["Cálculo de Paletes.exe<br/>(launcher)"]
@@ -191,6 +271,18 @@ flowchart LR
     L -- "copies on first run" --> CP
     PG -.-> CP
     CP -- "reads and writes the fixed values" --> D
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class L cor0
+    class PG cor1
+    class D cor2
+    class CP cor3
 ```
 
 No server: the launcher copies the program to the PC once per version and opens the copy in 1–2 s; the
@@ -208,9 +300,12 @@ fixed values live only on the network, the same for everyone. Updating = replaci
 
 ---
 
+<img width="100%" src="docs/img/cp_en_sec_7.svg" alt=""/>
+
 ## 🗂️ Data model
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 classDiagram
     class ValoresFixos {
         densidade_aco = 7.85 g/cm³
@@ -250,6 +345,8 @@ There is no database: the program works only as a calculator. The only data writ
 `configuracao.json` file in the network data folder.
 
 ---
+
+<img width="100%" src="docs/img/cp_en_sec_8.svg" alt=""/>
 
 ## 🛠️ How it was built
 
@@ -320,6 +417,8 @@ that generate the `.exe`.
 
 ---
 
+<img width="100%" src="docs/img/cp_en_sec_9.svg" alt=""/>
+
 ## 🧠 Skills
 
 `Python` · `PySide6` · `Automated testing` · `Layered architecture` · `Requirements gathering` ·
@@ -332,3 +431,7 @@ that generate the `.exe`.
 **From a messy spreadsheet to a clear, tested and easy-to-maintain calculator.**
 
 </div>
+
+<p align="center">
+  <img width="100%" src="docs/img/cp_rodape.svg" alt=""/>
+</p>
